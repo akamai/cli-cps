@@ -108,3 +108,4 @@ enrollments.json
 
 #OS artifacts
 .DS_Store
+/.idea/
