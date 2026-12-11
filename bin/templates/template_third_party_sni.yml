@@ -5,6 +5,7 @@
 validationType: third-party
 ra: third-party
 certificateType: third-party
+certificateChainType: default
 thirdParty:
   excludeSans: true
 # #######################################
@@ -12,36 +13,16 @@ thirdParty:
 # #######################################
 enableMultiStackedCertificates: false
 signatureAlgorithm: SHA-256
-# Certificate chain type (e.g. default).
-certificateChainType: default
-# Auto-renewal start date (UTC, ISO-8601). Leave commented to use the CPS
-# default renewal window.
-# autoRenewalStartTime: "2026-01-01T00:00:00Z"
 networkConfiguration:
-  # Cipher profile - ak-akamai-2020q1 is the current default & recommended
-  # profile (supports TLS 1.3). See https://techdocs.akamai.com/cps/docs/cipher-profiles
   preferredCiphers: ak-akamai-2020q1
   mustHaveCiphers: ak-akamai-2020q1
-  # Disallow legacy protocols (negotiate TLS 1.2 and 1.3 only).
-  disallowedTlsVersions:
-  - TLSv1
-  - TLSv1_1
-  # OCSP stapling: "on" | "off" | "not-set". Quote the value - YAML treats a
-  # bare on/off as a boolean.
+  disallowedTlsVersions: []
+  fipsMode: false
   ocspStapling: "on"
-  # Enable HTTP/3 (QUIC). Requires QUIC entitlement on the contract; leave
-  # false if unsure.
   quicEnabled: false
-  # Client mutual authentication (mTLS) - optional. Uncomment and set a CA set
-  # ID to require client certificates.
-  # clientMutualAuthentication:
-  #   setId: <FILLIN>
-  #   authenticationOptions:
-  #     ocsp:
-  #       enabled: false
-  #     sendCaListToClient: false
-  # SNI: Use this section to designate SNI information
-  sni:
+  sniOnly: true
+  # DNS name settings for SNI certificates
+  dnsNameSettings:
     cloneDnsNames: true
     dnsNames:
     - <FILLIN>
