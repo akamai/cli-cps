@@ -1,5 +1,11 @@
 # RELEASE NOTES
 
+## 2.0.12 (Dec 15, 2026)
+
+### FEATURES/ENHANCEMENTS:
+
+* Updated certificate templates to use the latest CPS v12 format.
+
 ## 2.0.11 (Sep 25, 2026)
 
 ### FEATURES/ENHANCEMENTS:

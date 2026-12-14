@@ -5,6 +5,7 @@
 validationType: third-party
 ra: third-party
 certificateType: third-party
+certificateChainType: default
 thirdParty:
   excludeSans: false
 # #######################################
@@ -13,10 +14,13 @@ thirdParty:
 enableMultiStackedCertificates: false
 signatureAlgorithm: SHA-256
 networkConfiguration:
-  preferredCiphers: ak-akamai-default-2017q3
-  mustHaveCiphers: ak-akamai-default-2017q3
+  preferredCiphers: ak-akamai-2020q1
+  mustHaveCiphers: ak-akamai-2020q1
   disallowedTlsVersions: []
-  sni:
+  fipsMode: false
+  ocspStapling: "on"
+  quicEnabled: false
+  sniOnly: false
   secureNetwork: enhanced-tls
   geography: core
 # #######################################
