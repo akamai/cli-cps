@@ -5,17 +5,22 @@
 validationType: ov
 ra: symantec
 certificateType: san
+certificateChainType: default
 # #######################################
 # Akamai Defaults (MODIFY IF NEEDED, OTHERWISE LEAVE AS DEFAULT)
 # #######################################
 enableMultiStackedCertificates: false
 signatureAlgorithm: SHA-256
 networkConfiguration:
-  preferredCiphers: ak-akamai-default-2017q3
-  mustHaveCiphers: ak-akamai-default-2017q3
+  preferredCiphers: ak-akamai-2020q1
+  mustHaveCiphers: ak-akamai-2020q1
   disallowedTlsVersions: []
-  # SNI: Use this section to designate SNI information
-  sni:
+  fipsMode: false
+  ocspStapling: "on"
+  quicEnabled: false
+  sniOnly: true
+  # DNS name settings for SNI certificates
+  dnsNameSettings:
     cloneDnsNames: true
     dnsNames:
     - <FILLIN>
@@ -66,6 +71,9 @@ org:
   region: <FILLIN>
   postalCode: <FILLIN>
   phone: <FILLIN>  
+# Digicert unique identifier for the organization 
+# If you use this value, you can set the org, techContact, and adminContact values to null
+orgId: <FILLIN>
 # CSR Info
 csr:
   #Common Name (CN)
@@ -86,4 +94,5 @@ csr:
   sans:
   - <FILLIN>
   - <FILLIN AS NEEDED>
+  preferredTrustChain: default
 # #######################################

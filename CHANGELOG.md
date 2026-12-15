@@ -1,5 +1,14 @@
 # RELEASE NOTES
 
+## 2.0.12 (Dec 15, 2026)
+
+### FEATURES/ENHANCEMENTS:
+
+* Updated various dependencies.
+* Updated certificate templates to use the latest CPS v12 format.
+* Upgraded the CPS API version used for enrollment requests from v11 to v12.
+* Bumped minimum required Python version to 3.11.
+
 ## 2.0.11 (Sep 25, 2026)
 
 ### FEATURES/ENHANCEMENTS:
